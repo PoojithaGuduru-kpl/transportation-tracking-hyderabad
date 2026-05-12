@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hyderabad Bus Tracker</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app-shell">
+    <section class="tracker-header">
+      <div>
+        <p class="eyebrow">Hyderabad public transport</p>
+        <h1>Live bus tracking</h1>
+        <p class="subtitle">Track TSRTC buses from GTFS schedules, with automatic refresh and route search.</p>
+      </div>
+
+      <div class="header-actions">
+        <label>
+          <span>Route</span>
+          <select id="route-filter">
+            <option value="">All routes</option>
+          </select>
+        </label>
+        <label>
+          <span>Time</span>
+          <input type="time" id="time-filter" aria-label="Tracking time">
+        </label>
+        <button id="refresh-button" type="button">Refresh</button>
+      </div>
+    </section>
+
+    <section id="status" class="status">Checking transport data...</section>
+
+    <section class="tracker-grid">
+      <div class="map-panel">
+        <div id="map" aria-label="Hyderabad bus tracking map"></div>
+      </div>
+
+      <aside class="fleet-panel">
+        <div class="fleet-summary">
+          <div>
+            <span id="active-count">0</span>
+            <small>active now</small>
+          </div>
+          <div>
+            <span id="upcoming-count">0</span>
+            <small>upcoming</small>
+          </div>
+        </div>
+        <div id="vehicle-list" class="vehicle-list"></div>
+      </aside>
+    </section>
+
+    <section class="search-panel">
+      <div>
+        <p class="eyebrow">Plan a direct trip</p>
+        <h2>Find a bus between two stops</h2>
+      </div>
+
+      <form id="route-form" class="route-form">
+        <label>
+          <span>From</span>
+          <input type="text" id="from" placeholder="Example: Secunderabad" autocomplete="off" required>
+        </label>
+
+        <label>
+          <span>To</span>
+          <input type="text" id="to" placeholder="Example: Charminar" autocomplete="off" required>
+        </label>
+
+        <button type="submit">Search</button>
+      </form>
+    </section>
+
+    <section id="result" class="results"></section>
+  </main>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
